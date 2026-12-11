@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Learn ten everyday expressions in European Portuguese with Survive Erasmus Flashcards.">
+  <title>Survive Erasmus Flashcards</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <span class="brand-tile" aria-hidden="true">✦</span>
+        <span>Survive Erasmus <small>FLASHCARDS</small></span>
+      </a>
+      <span class="language"><span class="flag" aria-hidden="true">🇵🇹</span> European Portuguese</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span aria-hidden="true">✦</span> THE ERASMUS POCKET GUIDE</div>
+      <h1 id="page-title">Portuguese for<br><em>everyday life.</em></h1>
+      <p>Ten useful expressions for getting around, meeting people, and feeling a little more at home in Portugal.</p>
+    </section>
+
+    <div class="study-layout">
+      <section id="study" aria-label="Flashcard">
+        <div class="card-frame">
+          <div class="tile-band" aria-hidden="true"></div>
+          <button type="button" class="flashcard" id="flashcard" aria-describedby="flip-hint">
+            <span class="card-top">
+              <span class="category" id="category">Greetings</span>
+              <span class="card-number" id="card-number">01 / 10</span>
+            </span>
+            <span class="card-center">
+              <span class="card-language" id="card-language">Portuguese</span>
+              <span class="phrase" id="phrase" lang="pt-PT">Olá, tudo bem?</span>
+            </span>
+            <span class="flip-hint" id="flip-hint"><span aria-hidden="true">↻</span> <span id="flip-label">Flip for English</span></span>
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" class="action review" id="review"><span aria-hidden="true">↻</span> To review</button>
+          <button type="button" class="action known" id="known"><span aria-hidden="true">✓</span> Known</button>
+        </div>
+      </section>
+
+      <section class="summary" id="summary" aria-labelledby="summary-title" hidden>
+        <div class="tile-band" aria-hidden="true"></div>
+        <div class="summary-body">
+          <div class="eyebrow"><span aria-hidden="true">✦</span> SESSION COMPLETE</div>
+          <h2 id="summary-title" tabindex="-1">Muito bem!</h2>
+          <p id="summary-text"></p>
+          <ul id="review-list" class="review-list"></ul>
+          <button type="button" class="action known" id="restart"><span aria-hidden="true">↻</span> Restart session</button>
+        </div>
+      </section>
+
+      <aside class="progress-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">Your progress</h2>
+        <p id="progress-text" aria-live="polite">0 of 10 cards rated</p>
+        <progress id="progress" max="10" value="0" aria-labelledby="progress-title"></progress>
+        <div class="stats">
+          <div><span class="stat-icon stat-known" aria-hidden="true">✓</span> Known <strong id="known-count">0</strong></div>
+          <div><span class="stat-icon stat-review" aria-hidden="true">↻</span> To review <strong id="review-count">0</strong></div>
+        </div>
+        <p class="study-tip"><span aria-hidden="true">✦</span> Try saying the phrase out loud before you flip the card.</p>
+      </aside>
+    </div>
+    <footer><span aria-hidden="true">✦</span> Survive Erasmus Flashcards</footer>
+  </main>
+</body>
+</html>

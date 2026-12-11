@@ -18,12 +18,14 @@ const phrase = byId("phrase");
 const summary = byId("summary");
 const reviewList = byId("review-list");
 const progress = byId("progress");
+const shuffle = byId("shuffle");
 
+let deck = [...cards];
 let ratings = [];
 let flipped = false;
 
 function renderCard() {
-  const card = cards[ratings.length];
+  const card = deck[ratings.length];
   byId("category").textContent = card.category;
   const position = String(ratings.length + 1).padStart(2, "0");
   byId("card-number").textContent = position + " / " + cards.length;
@@ -38,13 +40,14 @@ function renderProgress() {
   const known = ratings.filter((rating) => rating === "known").length;
   progress.max = cards.length;
   progress.value = ratings.length;
+  shuffle.disabled = ratings.length > 0;
   byId("progress-text").textContent = ratings.length + " of " + cards.length + " cards rated";
   byId("known-count").textContent = known;
   byId("review-count").textContent = ratings.length - known;
 }
 
 function showSummary() {
-  const toReview = cards.filter((_, index) => ratings[index] === "review");
+  const toReview = deck.filter((_, index) => ratings[index] === "review");
   byId("summary-text").textContent = toReview.length
     ? "You marked " + (cards.length - toReview.length) + " of " + cards.length + " expressions as known. Revisit the expressions below."
     : "You marked all " + cards.length + " expressions as known.";
@@ -86,9 +89,21 @@ flashcard.addEventListener("click", () => {
   renderCard();
 });
 
+shuffle.addEventListener("click", () => {
+  for (let index = deck.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [deck[index], deck[other]] = [deck[other], deck[index]];
+  }
+
+  flipped = false;
+  renderCard();
+  flashcard.focus();
+});
+
 byId("known").addEventListener("click", () => rateCard("known"));
 byId("review").addEventListener("click", () => rateCard("review"));
 byId("restart").addEventListener("click", () => {
+  deck = [...cards];
   ratings = [];
   flipped = false;
   renderCard();

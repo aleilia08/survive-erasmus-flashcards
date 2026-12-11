@@ -95,6 +95,9 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 50px; }
 .stat-review { background: #fae7ad; }
 .study-tip { border-top: 1px solid var(--line); padding-top: 15px; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .study-tip span { color: var(--blue); margin-right: 3px; }
+.shuffle { width: 100%; margin-top: 15px; color: var(--blue); background: #edf2f8; border-color: #d6e1ef; }
+.shuffle:hover:not(:disabled) { background: #e0eaf7; }
+.shuffle:disabled { opacity: .6; cursor: default; }
 .summary-body { padding: clamp(19px, 4vw, 36px); }
 .summary h2 { font: 500 clamp(2.5rem, 6vw, 4rem)/1 var(--serif); letter-spacing: -.045em; margin: 12px 0; }
 .summary p { color: var(--muted); line-height: 1.5; }
